@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto Navidad</title>
+<meta name="claude:search" content="Página navideña para un sorteo de amigo secreto en familia. Cada participante abre su enlace personal o ingresa su código y descubre a quién le regala. Fondo verde oscuro con luces de colores, nieve y una tarjeta de regalo que se abre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, familiar, festivo
+   IDEA: una tarjeta de regalo navideña que se abre
+   PICTURE: regalo grande con lazo, que se abre al tocar
+   COLOUR and TYPE: verde pino, rojo, dorado; Mountains of Christmas + Nunito
+   LAYOUT: una sola columna centrada, regalo al medio */
+:root{color-scheme:dark;--bg:#0b2e22;--bg2:#165a40;--card:#fffaf0;--ink:#2a1a14;--muted:#7a6b62;--red:#c41e3a;--red2:#9e1830;--gold:#f2c14e;--green:#1f7a4d;--line:#ead9c0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;font:17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% -10%,var(--bg2),var(--bg) 65%) fixed;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.lights{position:fixed;top:0;left:0;right:0;height:36px;z-index:5;display:flex;justify-content:space-around;pointer-events:none}
+.lights::before{content:"";position:absolute;top:6px;left:0;right:0;height:14px;border-bottom:2px solid #222;border-radius:0 0 50% 50%/0 0 100% 100%}
+.b{width:11px;height:17px;border-radius:50%;margin-top:14px;animation:glow 1.6s infinite alternate}
+.b:nth-child(4n+1){background:#ff4d5e;color:#ff4d5e}.b:nth-child(4n+2){background:#ffd84d;color:#ffd84d;animation-delay:.4s}
+.b:nth-child(4n+3){background:#4dff88;color:#4dff88;animation-delay:.8s}.b:nth-child(4n){background:#4dc3ff;color:#4dc3ff;animation-delay:1.2s}
+@keyframes glow{from{box-shadow:0 0 4px 1px currentColor;opacity:.55}to{box-shadow:0 0 14px 4px currentColor;opacity:1}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:56px 18px 40px;text-align:center}
+h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(40px,11vw,54px);line-height:1.05;margin:0;color:var(--gold);text-shadow:0 3px 0 #7a1020}
+.sub{color:#e9f3ec;opacity:.85;margin:6px 0 22px}
+.card{background:var(--card);border-radius:22px;padding:24px 20px;box-shadow:0 12px 30px rgba(0,0,0,.35);border-top:7px solid var(--red)}
+.hello{font-size:20px;font-weight:800;margin:0 0 4px}
+.muted{color:var(--muted);font-size:15px;margin:0}
+</style>
+<div class="lights"><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span><span class="b"></span></div>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <h1>Amigo Secreto</h1>
+  <p class="sub">Navidad en familia 2026</p>
+
+<style>
+.gift{width:190px;height:190px;margin:18px auto 6px;position:relative;cursor:pointer;border:0;background:none;padding:0}
+.gift .box{position:absolute;left:15px;right:15px;bottom:0;height:120px;background:linear-gradient(90deg,var(--red) 0 42%,var(--gold) 42% 58%,var(--red) 58%);border-radius:8px;box-shadow:inset -14px 0 0 rgba(0,0,0,.12),0 10px 18px rgba(0,0,0,.25)}
+.gift .lid{position:absolute;left:5px;right:5px;top:44px;height:36px;background:linear-gradient(90deg,var(--red2) 0 42%,var(--gold) 42% 58%,var(--red2) 58%);border-radius:8px;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .6s .25s;transform-origin:20% 100%;z-index:2}
+.gift .bow{position:absolute;left:50%;top:-30px;width:70px;height:34px;margin-left:-35px}
+.gift .bow::before,.gift .bow::after{content:"";position:absolute;top:0;width:34px;height:30px;border:7px solid var(--gold);border-radius:50% 50% 10% 50%}
+.gift .bow::before{left:0;transform:rotate(-20deg)}.gift .bow::after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.gift.idle{animation:wig 1.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.gift.open .lid{transform:translate(70px,-24px) rotate(28deg);opacity:0}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
+.result{display:none;margin-top:8px}
+.result.on{display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.who{font-family:"Mountains of Christmas",Georgia,serif;font-size:clamp(34px,10vw,46px);line-height:1.1;color:var(--red);margin:4px 0 8px;overflow-wrap:anywhere}
+.btn{font:800 17px Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:14px 18px;min-height:48px;cursor:pointer;background:var(--red);color:#fff;width:100%}
+.btn:active{background:var(--red2)}.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red);margin-top:10px}
+input{font:700 22px Nunito,system-ui,sans-serif;letter-spacing:4px;text-align:center;text-transform:lowercase;width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;margin:14px 0 10px;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:var(--red)}
+.err{color:var(--red);font-weight:700;min-height:1.4em;font-size:15px;margin:6px 0 0}
+.hide{display:none}
+.tag{display:inline-block;margin:12px 0 0;padding:6px 12px;border-radius:999px;background:#f3ead8;color:var(--muted);font-size:13px}
+.foot{color:#e9f3ec;opacity:.7;font-size:14px;margin-top:20px}
+</style>
+  <div class="card">
+    <!-- Ingreso de código (si no viene en el enlace) -->
+    <div id="ask">
+      <p class="hello">🎄 ¡Hola!</p>
+      <p class="muted">Escribe el código que te llegó por mensaje para descubrir a quién le regalas.</p>
+      <form id="form" autocomplete="off">
+        <input id="code" maxlength="6" inputmode="text" autocapitalize="none" spellcheck="false" placeholder="código" aria-label="Tu código">
+        <button class="btn" type="submit">Descubrir</button>
+      </form>
+      <p class="err" id="err"></p>
+    </div>
+
+    <!-- Regalo -->
+    <div id="reveal" class="hide">
+      <p class="hello" id="hello"></p>
+      <p class="muted" id="hint">Toca el regalo para abrirlo. Que nadie más mire 🤫</p>
+      <button class="gift idle" id="gift" aria-label="Abrir regalo"><span class="lid"><span class="bow"></span></span><span class="box"></span></button>
+      <div class="result" id="result">
+        <p class="muted">Esta Navidad le regalas a</p>
+        <p class="who" id="who"></p>
+        <p class="muted">Guarda el secreto hasta el intercambio 🎅</p>
+        <p class="tag" id="tag"></p>
+        <button class="btn ghost" id="hideBtn" type="button">Ocultar</button>
+      </div>
+    </div>
+  </div>
+  <p class="foot">❄️ Feliz Navidad ❄️</p>
+</div>
+
+<script>
+{
+const DATA = {"122s8qjo71d":"wo/gydTfi7R1NE0FmelbG4aLiLf3AAQdEGj6yKsQbnRbLxGwpOm4T8yP9VfYpLNxRBI=","93br5f7j10":"5AL0w50emaP1PinKZEIyjw1G2gNvmVUeXmCuAnsozH+ArmrD0C4gmW0=","296bdoondis":"6XFcBQ32P6suhOLz4nL5mWDi1Fr4miyvzqcvaQNKm5I1ZOeNwrLYYi3vkAjMlgvLlQ==","57a5krd0fs":"z3pJo3QTLtK+n9SiZ7eEkXQNPcUXclKDI4hfUx4PCpe7KfQ=","1pbxu2en2to":"dUTqLie+e54wsBA903L+aYa0IhoShd4o33glLiLCTjWh6hmU8TuFkL+gErE=","12jln3tq18s":"yhtL6QKoOrTO8cOmgF6CHsm03KDy3eZ2CPOsTV1rUoggN7ekuiDGRiO3oRU=","1908vvvtt8n":"SvevzQgawrO/eG0ySVhc3sOvK8z6qfHnzjgIrFto6Z8zvoQ8Y5fzPJTg","vkwelf1y1b":"K8jQ76mglCYYhmI2/igbrF2ss9niY4lj4nf9Gv480oamKoKcM8Mafs4l62MIYA9EOPM5k/o=","21p81y4s6j":"KB/ITfY/Pdo+PhRwYfLQs+0jwvX7tHJ45JoODKKIBgXgsvbaYz+NARY=","1swqp9dry5g":"c+VaYcBv+kLfFpQsVnbSvr/DCCmVc9RJnUuFGAfk9Zq6eHR9YIeqkzmYVA==","dwoydj1v8l":"q3SaGZnVfL60h2DJK8iggA5kcf8eW9ua/CBT+EXuhZDMVPdKq6qk39mQ"};
+
+function cyrb53(str, seed){
+  let h1=0xdeadbeef^seed, h2=0x41c6ce57^seed;
+  for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);
+  h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);
+  return 4294967296*(2097151&h2)+(h1>>>0);
+}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function open(code){
+  code=(code||'').trim().toLowerCase();
+  const id=cyrb53('id:'+code,7).toString(36);
+  const c=DATA[id]; if(!c) return null;
+  const bytes=Uint8Array.from(atob(c),ch=>ch.charCodeAt(0));
+  const r=mulberry32(cyrb53('k:'+code,11)>>>0);
+  for(let i=0;i<bytes.length;i++) bytes[i]^=Math.floor(r()*256);
+  const txt=new TextDecoder().decode(bytes).split('|');
+  return {giver:txt[0], receiver:txt[1], alias:txt[2]||''};
+}
+
+const $=id=>document.getElementById(id);
+let current=null;
+function showReveal(res){
+  current=res;
+  $('ask').classList.add('hide'); $('reveal').classList.remove('hide');
+  $('hello').textContent='🎄 ¡Hola, '+res.giver.split(' ')[0]+'!';
+  $('gift').classList.remove('open'); $('gift').classList.add('idle');
+  $('result').classList.remove('on'); $('hint').classList.remove('hide'); $('who').textContent='';
+}
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const res=open($('code').value);
+  if(!res){ $('err').textContent='Ese código no existe. Revísalo e inténtalo de nuevo.'; return; }
+  $('err').textContent=''; showReveal(res);
+});
+$('gift').addEventListener('click',()=>{
+  if(!current) return;
+  $('gift').classList.remove('idle'); $('gift').classList.add('open');
+  $('hint').classList.add('hide');
+  setTimeout(()=>{ $('who').textContent=current.receiver; $('tag').textContent=current.alias?'Código de control: '+current.alias:''; $('result').classList.add('on'); },450);
+});
+$('hideBtn').addEventListener('click',()=>{ showReveal(current); });
+
+function fromHash(){
+  const h=(location.hash||'').replace('#','');
+  if(h){ const res=open(h); if(res){ showReveal(res); return; } }
+}
+fromHash();
+addEventListener('hashchange',fromHash);
+
+const cv=$('snow'), ctx=cv.getContext('2d'), fl=[];
+function size(){ cv.width=innerWidth; cv.height=innerHeight; }
+size(); addEventListener('resize',size);
+for(let i=0;i<55;i++) fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,s:.3+Math.random()*.8});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function snow(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle='rgba(255,255,255,.75)';
+  for(const f of fl){ if(!still){f.y+=f.s; f.x+=Math.sin(f.y/40)*.3; if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width;}}
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill(); }
+  if(!still) requestAnimationFrame(snow);
+}
+snow();
+}
+</script>
+</body>
+</html>
